@@ -5,9 +5,9 @@
 // smoky, folding shapes. The result is mapped onto a palette that goes
 // black -> deep blue -> pale blue -> orange.
 //
-// Grain: each pixel's value gets a little random noise before it is turned
-// into a colour, so the boundaries between colours dissolve into speckle
-// (dithering). The noise re-rolls a few times a second, like film grain.
+// Grain: a fine, still layer of noise, like film grain. Each pixel's value
+// is nudged a tiny bit before it becomes a colour, which also stops the soft
+// blends from banding.
 // It renders at full resolution, capped at about 2 million pixels, so the
 // grain stays fine on large or high-DPI screens.
 
@@ -17,7 +17,6 @@
     if (!gl) return; // the CSS fallback background stays visible
 
     const MAX_PIXELS = 2_000_000;
-    const GRAIN_FPS = 12;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const vertexSource = `
@@ -92,7 +91,7 @@
 
             // Grain: jitter the value per pixel so colour edges turn to speckle
             float grain = grainHash(gl_FragCoord.xy + uGrainSeed * 101.0) - 0.5;
-            v += grain * 0.16;
+            v += grain * 0.03;
 
             // Palette: black -> deep blue -> pale blue -> orange -> ember
             vec3 black  = vec3(0.0);
@@ -102,18 +101,19 @@
             vec3 ember  = vec3(0.80, 0.22, 0.03);
 
             vec3 color = black;
-            color = mix(color, blue,   smoothstep(0.22, 0.34, v));
-            color = mix(color, pale,   smoothstep(0.34, 0.39, v));
-            color = mix(color, orange, smoothstep(0.39, 0.45, v));
-            color = mix(color, ember,  smoothstep(0.72, 0.95, v));
+            // Soft, wide blends between colours
+            color = mix(color, blue,   smoothstep(0.18, 0.36, v));
+            color = mix(color, pale,   smoothstep(0.33, 0.42, v));
+            color = mix(color, orange, smoothstep(0.39, 0.50, v));
+            color = mix(color, ember,  smoothstep(0.70, 0.95, v));
 
             // Darken the edges a little
             vec2 uv = gl_FragCoord.xy / uResolution;
             float vignette = smoothstep(1.15, 0.35, length(uv - 0.5) * 1.4);
             color *= mix(0.55, 1.0, vignette);
 
-            // A second, finer layer of grain on the brightness
-            color += (grainHash(gl_FragCoord.yx + 0.5 + uGrainSeed * 53.0) - 0.5) * 0.07;
+            // A faint layer of grain on the brightness
+            color += (grainHash(gl_FragCoord.yx + 0.5 + uGrainSeed * 53.0) - 0.5) * 0.035;
 
             gl_FragColor = vec4(color, 1.0);
         }
@@ -189,8 +189,7 @@
         const seconds = reducedMotion ? 0 : (now - start) / 1000;
         gl.uniform1f(uTime, seconds + TIME_OFFSET);
         gl.uniform2f(uPointer, eased.x, eased.y);
-        const grainSeed = reducedMotion ? 7 : Math.floor((now / 1000) * GRAIN_FPS) % 1000;
-        gl.uniform1f(uGrainSeed, grainSeed);
+        gl.uniform1f(uGrainSeed, 7); // fixed: the grain stays still
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         requestAnimationFrame(frame);
     }
