@@ -2,8 +2,6 @@
 
 ![preview](preview.gif)
 
-**[Live](https://sausbot.github.io/VisualPoetry/landing_pages/lens/)**
-
 A landing page for a made-up design studio, **nagare**. Inspired by the hero of monopo.london.
 
 - **Flowing gradient:** a WebGL fragment shader (`gradient.js`) uses domain-warped noise, mapped onto a warm near-black → red → coral → peach palette. Each pixel gets random noise before its colour is chosen, so the colours dissolve into fine grain. It moves slowly and drifts slightly towards the pointer.

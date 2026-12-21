@@ -2,21 +2,21 @@
 
 Exploring creative coding: small poems in code, and a growing collection of landing pages in different designs, made to practise web development.
 
-**[▶ Open the gallery](https://sausbot.github.io/VisualPoetry/)**: every piece, live, with arrows to flip through them.
+Open [`index.html`](index.html) in a browser for the gallery: every piece, live, with arrows to flip through them.
 
 ## Gallery
 
 ### lens
-[![lens: a grainy gradient with a lens that translates the headline into Japanese](landing_pages/lens/preview.gif)](https://sausbot.github.io/VisualPoetry/landing_pages/lens/)
+[![lens: a grainy gradient with a lens that translates the headline into Japanese](landing_pages/lens/preview.gif)](landing_pages/lens/)
 
 A landing page for a made-up design studio. A grainy WebGL gradient in warm reds flows behind the headline, and a glass lens follows the pointer, translating the headline into Japanese inside it.
-**[Live](https://sausbot.github.io/VisualPoetry/landing_pages/lens/)** · [Code](landing_pages/lens/)
+[Code](landing_pages/lens/)
 
 ### little break
-[![little break: a p5.js poem with falling snow](little_break/preview.gif)](https://sausbot.github.io/VisualPoetry/little_break/base.html)
+[![little break: a p5.js poem with falling snow](little_break/preview.gif)](little_break/)
 
 Sometimes we all need a little break. A p5.js poem with falling snow.
-**[Live](https://sausbot.github.io/VisualPoetry/little_break/base.html)** · [Code](little_break/)
+[Code](little_break/)
 
 ## Running locally
 
@@ -40,7 +40,3 @@ npm run record lens               # or just one, by slug
 ```
 
 This also needs [ffmpeg](https://ffmpeg.org) (`sudo apt install ffmpeg` on Ubuntu). Recording options (size, length, mouse path) are set per piece in `gallery/pages.js`.
-
-## Publishing
-
-The gallery and every piece are hosted with GitHub Pages, from the `master` branch: **Settings → Pages → Build and deployment → Deploy from a branch → `master` / `(root)`**. Changes go live a minute or so after each push.
