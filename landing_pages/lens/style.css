@@ -1,0 +1,348 @@
+/* ------------------------------------------------------------------
+   nagare: a landing page with a flowing gradient and a translation lens
+   ------------------------------------------------------------------ */
+
+:root {
+    --ink: #ffffff;
+    --ink-dim: rgba(255, 255, 255, 0.6);
+    --edge: clamp(20px, 3.9vw, 56px);       /* page margin */
+    --sans: 'Manrope', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --jp: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    background: #000;
+    color: var(--ink);
+    font-family: var(--sans);
+    overflow: hidden;
+    cursor: default;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+/* ---------- Background ---------- */
+
+.gradient {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    /* Shown if WebGL is unavailable: soft static blobs in the same palette */
+    background:
+        radial-gradient(40% 55% at 15% 70%, #df6c4f 0%, transparent 70%),
+        radial-gradient(35% 45% at 85% 25%, #da4f48 0%, transparent 70%),
+        radial-gradient(60% 70% at 50% 50%, #5c1412 0%, transparent 70%),
+        #0d0505;
+}
+
+/* Extra film grain over everything (the gradient also has its own grain) */
+.grain {
+    position: fixed;
+    inset: -50%;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.12;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+    animation: grain 0.9s steps(6) infinite;
+}
+
+@keyframes grain {
+    0%   { transform: translate(0, 0); }
+    20%  { transform: translate(-3%, 2%); }
+    40%  { transform: translate(2%, -4%); }
+    60%  { transform: translate(-4%, -1%); }
+    80%  { transform: translate(3%, 3%); }
+    100% { transform: translate(0, 0); }
+}
+
+/* ---------- Nav ---------- */
+
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: 1.7fr 1fr 1fr 1fr;
+    align-items: start;
+    padding: var(--edge);
+    padding-top: 36px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    line-height: 1;
+}
+
+.logo-place {
+    font-weight: 400;
+    margin-left: 10px;
+    padding-left: 12px;
+    border-left: 1px solid var(--ink-dim);
+}
+
+.nav-col li + li {
+    margin-top: 14px;
+}
+
+.nav-col a {
+    position: relative;
+    padding-left: 12px;
+    transition: opacity 0.3s ease;
+}
+
+.nav-col a:hover {
+    opacity: 0.6;
+}
+
+/* Small triangle marking the current page */
+.nav-col a.is-active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    translate: 0 -50%;
+    border-left: 5px solid currentColor;
+    border-top: 3.5px solid transparent;
+    border-bottom: 3.5px solid transparent;
+}
+
+.clocks li {
+    padding-left: 12px;
+    display: flex;
+    gap: 14px;
+}
+
+.clock-city {
+    color: var(--ink-dim);
+    min-width: 52px;
+}
+
+.clocks time {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Hero headline + lens ---------- */
+
+.hero {
+    position: relative;
+    z-index: 5;
+    height: 100%;
+    display: grid;
+    place-items: center;
+}
+
+.headline {
+    position: relative;
+    font-size: clamp(2.3rem, 6vw, 5.6rem);
+    /* Centre of the lens relative to the headline; set by lens.js */
+    --x: -999px;
+    --y: -999px;
+    --r: 1.45em;
+}
+
+.headline-layer {
+    font-size: 1em;
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+}
+
+.headline-layer .line {
+    display: block;
+    width: max-content;   /* so lens.js can measure each line's text width */
+    white-space: nowrap;
+}
+
+/* Lines share a right edge; the middle one sticks out past it. The other
+   lines get a right margin the size of the overhang, so the middle line's
+   extra length stays inside the box (the lens mask would clip it otherwise). */
+.headline {
+    --overhang: 1.4em;
+}
+
+.headline-layer .line {
+    margin-left: auto;
+}
+
+.headline-en .line:not(:nth-child(2)) {
+    margin-right: var(--overhang);
+}
+
+/* English: everywhere except inside the lens */
+.headline-en {
+    -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), transparent 99%, #000 100%);
+            mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), transparent 99%, #000 100%);
+}
+
+/* Japanese: only inside the lens, with a red/blue fringe like a real lens */
+.headline-jp {
+    position: absolute;
+    inset: 0;
+    font-family: var(--jp);
+    letter-spacing: 0;
+    clip-path: circle(var(--r) at var(--x) var(--y));
+    text-shadow:
+        -0.035em 0 0 rgba(255, 40, 90, 0.9),
+         0.035em 0 0 rgba(40, 170, 255, 0.9);
+    pointer-events: none;
+}
+
+/* Japanese glyphs are bigger; shrink slightly. lens.js then sets each
+   line's width to match its English line, and justify spreads the characters. */
+.headline-jp .line {
+    font-size: 0.86em;
+    line-height: calc(0.95em / 0.86);
+    text-align: justify;
+    text-align-last: justify;
+}
+
+/* em here is the smaller Japanese size, so scale the overhang to match */
+.headline-jp .line:not(:nth-child(2)) {
+    margin-right: calc(var(--overhang) / 0.86);
+}
+
+/* The glass disc itself. Sits under the text, over the gradient. */
+.lens {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+    translate: -50% -50%;
+    backdrop-filter: blur(18px) brightness(0.22) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) brightness(0.22) saturate(1.4);
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+        inset 0 18px 40px rgba(255, 255, 255, 0.07),
+        inset 0 -24px 50px rgba(0, 0, 0, 0.35),
+        0 30px 80px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.lens.is-ready {
+    opacity: 1;
+}
+
+/* ---------- Bottom facts ---------- */
+
+.facts {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: 1.7fr 1fr 1fr 1fr;
+    align-items: end;
+    padding: var(--edge);
+    padding-bottom: 36px;
+    font-size: 17px;
+    line-height: 1.25;
+}
+
+.facts p {
+    color: var(--ink-dim);
+}
+
+.facts strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.mark {
+    width: 40px;
+    height: 16px;
+    margin-bottom: 6px;
+}
+
+.scroll {
+    position: absolute;
+    right: var(--edge);
+    bottom: 36px;
+    width: 18px;
+    height: 18px;
+    animation: nudge 2.4s ease-in-out infinite;
+}
+
+.scroll svg {
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes nudge {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 5px; }
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 760px) {
+    .nav {
+        grid-template-columns: 1fr auto;
+    }
+
+    .nav-col:not(.clocks) {
+        display: none;
+    }
+
+    .facts {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        font-size: 14px;
+    }
+
+    .mark,
+    .facts p:nth-of-type(3) {
+        display: none;
+    }
+
+    .headline {
+        font-size: 11.5vw;
+    }
+
+    .headline {
+        --overhang: 0.9em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .grain,
+    .scroll {
+        animation: none;
+    }
+}

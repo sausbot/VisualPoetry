@@ -1,0 +1,12 @@
+{
+  "name": "visual-poetry",
+  "private": true,
+  "type": "module",
+  "description": "Creative coding pieces and landing pages. Only the preview recorder needs npm; the pages themselves are plain HTML.",
+  "scripts": {
+    "record": "node scripts/record-previews.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.61.0"
+  }
+}

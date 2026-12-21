@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>visual poetry — gallery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="gallery/gallery.css">
+    <script src="gallery/pages.js" defer></script>
+    <script src="gallery/gallery.js" defer></script>
+</head>
+<body>
+    <header class="top">
+        <span class="brand">visual poetry</span>
+        <a class="repo" href="https://github.com/sausbot/VisualPoetry">source ↗</a>
+    </header>
+
+    <!-- The current piece, live and interactive, in a frame -->
+    <main class="frame">
+        <iframe class="stage" id="stage" title="Current piece"></iframe>
+    </main>
+
+    <footer class="bar">
+        <div class="info" aria-live="polite">
+            <span class="counter" id="counter">01 / 01</span>
+            <h1 class="title" id="title"></h1>
+            <p class="description"><span class="kind" id="kind"></span> <span id="description"></span></p>
+        </div>
+
+        <nav class="controls" aria-label="Gallery">
+            <a class="open" id="open" href="#" target="_blank" rel="noopener">open full page ↗</a>
+            <button class="arrow" id="prev" type="button" aria-label="Previous piece">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+            </button>
+            <button class="arrow" id="next" type="button" aria-label="Next piece">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+            </button>
+        </nav>
+    </footer>
+</body>
+</html>
