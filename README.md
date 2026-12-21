@@ -9,7 +9,7 @@ Open [`index.html`](index.html) in a browser for the gallery: every piece, live,
 ### lens
 [![lens: a grainy gradient with a lens that translates the headline into Japanese](landing_pages/lens/preview.gif)](landing_pages/lens/)
 
-A landing page for a made-up design studio. A grainy WebGL gradient in warm reds flows behind the headline, and a glass lens follows the pointer, translating the headline into Japanese inside it.
+A landing page for a made-up design studio. A grainy WebGL gradient of orange and blue flows through black behind the headline, and a glass lens follows the pointer, translating the headline into Japanese inside it.
 [Code](landing_pages/lens/)
 
 ### little break

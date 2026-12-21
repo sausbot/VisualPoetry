@@ -30,6 +30,6 @@ window.PAGES = [
         description: 'Sometimes we all need a little break. A p5.js poem with falling snow.',
         path: 'little_break/base.html',
         preview: 'little_break/preview.gif',
-        record: { width: 600, height: 600, seconds: 4, fps: 15, selector: 'canvas' },
+        record: { width: 960, height: 600, seconds: 4, fps: 15 },
     },
 ];

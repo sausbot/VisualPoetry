@@ -2,8 +2,8 @@
 //
 // The colour comes from "domain warping": we sample a noise field at a
 // position that is itself pushed around by more noise, which gives the
-// smoky, folding shapes. The result is mapped onto a warm palette that goes
-// near-black -> deep red -> red -> coral -> peach.
+// smoky, folding shapes. The result is mapped onto a palette that goes
+// black -> deep blue -> pale blue -> orange.
 //
 // Grain: each pixel's value gets a little random noise before it is turned
 // into a colour, so the boundaries between colours dissolve into speckle
@@ -94,25 +94,23 @@
             float grain = grainHash(gl_FragCoord.xy + uGrainSeed * 101.0) - 0.5;
             v += grain * 0.16;
 
-            // Palette: warm black -> deep red -> red -> coral -> peach.
-            // Based on black / #DA4F48 / #DF6C4F / white.
-            vec3 base   = vec3(0.05, 0.02, 0.02);
-            vec3 deep   = vec3(0.36, 0.08, 0.07);
-            vec3 red    = vec3(0.855, 0.31, 0.28);   // #DA4F48
-            vec3 coral  = vec3(0.875, 0.424, 0.31);  // #DF6C4F
-            vec3 peach  = vec3(1.0, 0.86, 0.78);
+            // Palette: black -> deep blue -> pale blue -> orange -> ember
+            vec3 black  = vec3(0.0);
+            vec3 blue   = vec3(0.13, 0.24, 0.66);
+            vec3 pale   = vec3(0.62, 0.71, 0.86);
+            vec3 orange = vec3(0.93, 0.34, 0.08);
+            vec3 ember  = vec3(0.80, 0.22, 0.03);
 
-            // Wide, overlapping bands so nothing is a flat block of colour
-            vec3 color = base;
-            color = mix(color, deep,  smoothstep(0.02, 0.30, v));
-            color = mix(color, red,   smoothstep(0.26, 0.44, v));
-            color = mix(color, coral, smoothstep(0.44, 0.60, v));
-            color = mix(color, peach, smoothstep(0.66, 0.98, v));
+            vec3 color = black;
+            color = mix(color, blue,   smoothstep(0.22, 0.34, v));
+            color = mix(color, pale,   smoothstep(0.34, 0.39, v));
+            color = mix(color, orange, smoothstep(0.39, 0.45, v));
+            color = mix(color, ember,  smoothstep(0.72, 0.95, v));
 
             // Darken the edges a little
             vec2 uv = gl_FragCoord.xy / uResolution;
             float vignette = smoothstep(1.15, 0.35, length(uv - 0.5) * 1.4);
-            color *= mix(0.8, 1.0, vignette);
+            color *= mix(0.55, 1.0, vignette);
 
             // A second, finer layer of grain on the brightness
             color += (grainHash(gl_FragCoord.yx + 0.5 + uGrainSeed * 53.0) - 0.5) * 0.07;

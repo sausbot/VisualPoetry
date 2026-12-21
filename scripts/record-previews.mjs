@@ -98,7 +98,13 @@ const browser = await chromium.launch({
 });
 try {
     for (const page of pages) {
-        await record(browser, page);
+        // Software WebGL occasionally stalls a screenshot; try once more
+        try {
+            await record(browser, page);
+        } catch (error) {
+            console.warn(`${page.slug}: ${error.message.split('\n')[0]}; retrying`);
+            await record(browser, page);
+        }
     }
 } finally {
     await browser.close();

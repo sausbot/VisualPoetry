@@ -49,10 +49,10 @@ ul {
     z-index: 0;
     /* Shown if WebGL is unavailable: soft static blobs in the same palette */
     background:
-        radial-gradient(40% 55% at 15% 70%, #df6c4f 0%, transparent 70%),
-        radial-gradient(35% 45% at 85% 25%, #da4f48 0%, transparent 70%),
-        radial-gradient(60% 70% at 50% 50%, #5c1412 0%, transparent 70%),
-        #0d0505;
+        radial-gradient(40% 55% at 15% 70%, #e8541c 0%, transparent 70%),
+        radial-gradient(35% 45% at 85% 25%, #e05a20 0%, transparent 70%),
+        radial-gradient(60% 70% at 50% 50%, #2c4ba8 0%, transparent 70%),
+        #000;
 }
 
 /* Extra film grain over everything (the gradient also has its own grain) */
