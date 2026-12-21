@@ -6,17 +6,10 @@ Open [`index.html`](index.html) in a browser for the gallery: every piece, live,
 
 ## Gallery
 
-### lens
-[![lens: a grainy gradient with a lens that translates the headline into Japanese](landing_pages/lens/preview.gif)](landing_pages/lens/)
-
-A landing page for a made-up design studio. A grainy WebGL gradient of orange and blue flows through black behind the headline, and a glass lens follows the pointer, translating the headline into Japanese inside it.
-[Code](landing_pages/lens/)
-
-### little break
-[![little break: a p5.js poem with falling snow](little_break/preview.gif)](little_break/)
-
-Sometimes we all need a little break. A p5.js poem with falling snow.
-[Code](little_break/)
+<p>
+  <a href="landing_pages/lens/"><img src="landing_pages/lens/preview.gif" width="49%" alt="lens: a grainy orange and blue gradient with a lens that translates the headline into Japanese"></a>
+  <a href="little_break/"><img src="little_break/preview.gif" width="49%" alt="little break: a poem with falling snow"></a>
+</p>
 
 ## Running locally
 
@@ -26,7 +19,7 @@ Every piece is plain HTML, CSS and JavaScript with no build step. Open `index.ht
 
 1. Make a folder for it, for example `landing_pages/<name>/` with an `index.html`.
 2. Add an entry to [`gallery/pages.js`](gallery/pages.js). The gallery picks it up from there.
-3. Record its preview GIF (below) and add it to the gallery section of this README.
+3. Record its preview GIF (below) and add it to the gallery grid in this README, two to a row.
 
 ## Recording previews
 
